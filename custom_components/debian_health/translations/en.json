@@ -1,0 +1,52 @@
+{
+  "title": "Debian Sentinel",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to a Linux server",
+        "description": "SSH host, credentials, and an optional extra HDD mount. SSH runs the bundled collector in memory; it does not install any script on the server.",
+        "data": {
+          "name": "Device name",
+          "host": "Hostname or IP address",
+          "port": "SSH port",
+          "username": "SSH user",
+          "auth_type": "Authentication method",
+          "key_path": "Private SSH key path inside Home Assistant",
+          "password": "SSH password (when password mode selected)",
+          "data_mount": "Additional monitored mount (leave blank if none)",
+          "expect_docker": "Docker should be installed and running",
+          "expect_tailscale": "Tailscale should be installed and running"
+        }
+      },
+      "verify": {
+        "title": "Verify the SSH host key",
+        "description": "Server: {host}\n\n**Public key type:** `{key_type}`\n\n**SHA256 fingerprint:** `{fingerprint}`\n\nCompare this with the server's SSH host-key fingerprint independently (for an ED25519 key, run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the Linux server). Only confirm if they match. The integration will pin this exact public key.",
+        "data": {"verified": "I independently verified the SSH host-key fingerprint"}
+      }
+    },
+    "error": {
+      "invalid_input": "Host, username and name are required.",
+      "invalid_mount": "Mount must be an absolute path without newlines (or blank).",
+      "missing_password": "Enter an SSH password or select private-key mode.",
+      "missing_key_path": "Enter the path of the SSH private key in Home Assistant.",
+      "hostkey_unavailable": "The remote server did not provide a host key.",
+      "cannot_connect": "Could not connect/authenticate. Check SSH connectivity, Python and credentials.",
+      "invalid_auth": "SSH authentication failed or the private key was invalid.",
+      "hostkey_changed": "The host key did not match the verified public key.",
+      "confirm_fingerprint": "Verify and confirm the fingerprint before proceeding."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Health-check coverage",
+        "data": {
+          "data_mount": "Additional HDD mount",
+          "expect_docker": "Monitor Docker",
+          "expect_tailscale": "Monitor Tailscale"
+        }
+      }
+    },
+    "error": {"invalid_mount": "Mount must be an absolute path or blank."}
+  }
+}

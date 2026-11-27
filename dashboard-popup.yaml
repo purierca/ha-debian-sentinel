@@ -1,0 +1,13 @@
+# Optional Browser Mod popup (Browser Mod is not a dependency of the integration).
+# Add as one card within your existing view `sections[].cards` list.
+- type: custom:popup-card
+  target:
+    entity_id: sensor.debian_host_health
+  popup_card_all_views: true
+  title: Debian Sentinel · host diagnostics
+  initial_style: normal
+  dismissable: true
+  card:
+    type: custom:debian-health-card
+    entity: sensor.debian_host_health
+    button: button.debian_host_run_health_check

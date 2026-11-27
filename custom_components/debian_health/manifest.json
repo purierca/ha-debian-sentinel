@@ -1,0 +1,24 @@
+{
+  "domain": "debian_health",
+  "name": "Debian Sentinel",
+  "version": "0.3.0",
+  "config_flow": true,
+  "documentation": "https://github.com/purierca/ha-debian-sentinel#readme",
+  "issue_tracker": "https://github.com/purierca/ha-debian-sentinel/issues",
+  "codeowners": [
+    "@purierca"
+  ],
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "requirements": [
+    "asyncssh==2.24.1"
+  ],
+  "dependencies": [
+    "frontend",
+    "http"
+  ],
+  "categories": [
+    "computers_network.monitoring",
+    "computers_network.nas_servers"
+  ]
+}

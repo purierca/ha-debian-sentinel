@@ -1,0 +1,10 @@
+# Add these under your Lovelace view's `badges:` array.
+# Substitute the entity IDs shown in Developer Tools -> States.
+- type: custom:debian-health-badge
+  mode: run
+  entity: sensor.debian_host_health
+  button: button.debian_host_run_health_check
+- type: custom:debian-health-badge
+  mode: status
+  entity: sensor.debian_host_health
+  name: Debian host
